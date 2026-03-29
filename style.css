@@ -1,0 +1,24 @@
+body {
+  text-align: center;
+  font-family: Arial;
+  background-color: #111;
+  color: white;
+}
+
+img {
+  width: 150px;
+  margin: 10px;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+img:hover {
+  transform: scale(1.1);
+}
+
+#movieName {
+  margin-top: 20px;
+  font-size: 20px;
+  color: #00ffcc;
+}

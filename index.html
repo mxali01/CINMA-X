@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CINMA X</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background-color: #111;
+      color: white;
+    }
+
+    h1 {
+      margin: 20px;
+    }
+
+    .movies {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: #222;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 150px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    #details {
+      margin-top: 20px;
+      padding: 15px;
+      background: #222;
+      display: none;
+      border-radius: 10px;
+      width: 60%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <h1>🎬 Cinma x</h1>
+
+  <div class="movies" id="movies"></div>
+
+  <div id="details"></div>
+
+  <script>
+    let movies = [
+      {
+        name: "Inception",
+        rating: "8.8",
+        description: "Cobb steals information from his targets by entering their dreams. He is wanted for his alleged role in his wife's murder and his only chance at redemption is to perform a nearly impossible task.",
+        image: "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQovCe0H45fWwAtV31ajOdXRPTxSsMQgPIQ3lcZX_mAW0jXV3kH"
+      },
+      {
+        name: "Interstellar",
+        rating: "8.6",
+        description: "When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot is tasked to find a new planet for humans.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9oW0XQlu1lo1G_49M-YwGzKR6rUg-CtflZj07HfbT8d2GwKWg"
+      },
+      {
+        name: "The Dark Knight",
+        rating: "9.0",
+        description: "Batman faces the Joker, a criminal who wants to destroy Gotham City.",
+        image: "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQkUywIUXDjHSQJIaNHYVs08osgBpF5Ot-xmB_omyEZeeRP9Xug"
+      }
+    ];
+
+    let moviesContainer = document.getElementById("movies");
+    let details = document.getElementById("details");
+
+    
+    for (let i = 0; i < movies.length; i++) {
+      moviesContainer.innerHTML += `
+        <div class="card" onclick="showDetails(${i})">
+          <img src="${movies[i].image}">
+          <h3>${movies[i].name}</h3>
+        </div>
+      `;
+    }
+
+    
+    function showDetails(index) {
+      details.style.display = "block";
+      details.innerHTML = `
+        <h2>${movies[index].name}</h2>
+        <p>⭐ Rating: ${movies[index].rating}</p>
+        <p>${movies[index].description}</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
